@@ -271,11 +271,7 @@ $('btnEnsenar').addEventListener('click',async()=>{
 });
 $('btnPreguntar').addEventListener('click',()=>{preguntar($('pregunta').value);});
 $('pregunta').addEventListener('keydown',(e)=>{if(e.key==='Enter')preguntar($('pregunta').value);});
-$('btnBorrar').addEventListener('click',async()=>{
-  if(!confirm('¿Borrar todos los recuerdos de este teléfono?'))return;
-  if(db){await limpiar();MEM=[];}else if(almacen==='localStorage'){respaldo.limpiar();MEM=[];}else{MEM=[];}
-  pintarEstado();$('respuesta').style.display='none';flash('Memoria borrada');
-});
+
 
 window.API={ensenar,preguntar,estado:()=>({n:MEM.length,almacen}),reiniciar:iniciar};
 iniciar();
